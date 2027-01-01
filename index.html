@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Secret Ballot</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='4' fill='%23263c8f'/><path d='M9 9l14 14M23 9L9 23' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Secret Ballot</h1>
+  <div id="account" hidden>
+    <span>Logged in as <b id="me"></b> <small>(only you see this)</small></span>
+    <button id="logout" class="quiet" type="button">Log out</button>
+  </div>
+</header>
+
+<main>
+  <p id="message" role="status" hidden></p>
+
+  <section id="setup" class="card" hidden>
+    <h2>Almost ready</h2>
+    <p>This site isn't connected to a database yet. Follow the setup steps in
+    <code>README.md</code>, then fill in <code>config.js</code>.</p>
+  </section>
+
+  <section id="auth" class="card" hidden>
+    <h2 id="auth-title">Log in</h2>
+    <p>Your username is only for logging in. It never leaves this device, and nobody can look it up.</p>
+    <form id="auth-form">
+      <label>Username
+        <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" minlength="8" required>
+      </label>
+      <p id="signup-note" class="note" hidden>At least 8 characters. Write both down: there's no email on
+      file, so a lost login can't be recovered.</p>
+      <button type="submit" id="auth-submit">Log in</button>
+    </form>
+    <button id="auth-switch" class="quiet" type="button">New here? Create an account</button>
+  </section>
+
+  <div id="app" hidden>
+    <details id="new-poll" class="card">
+      <summary>Start a poll</summary>
+      <form id="poll-form">
+        <label>Question <input name="question" maxlength="200" required></label>
+        <fieldset>
+          <legend>Options</legend>
+          <div id="option-inputs"></div>
+          <button id="add-option" class="quiet" type="button">Add option</button>
+        </fieldset>
+        <p class="note">Your name won't appear on it, because there isn't one to show.</p>
+        <button type="submit">Post anonymously</button>
+      </form>
+    </details>
+    <div class="bar">
+      <h2>Polls</h2>
+      <button id="refresh" class="quiet" type="button">Refresh</button>
+    </div>
+    <div id="polls"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
