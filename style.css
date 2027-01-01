@@ -75,4 +75,20 @@ summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; }
 .results span:first-child { overflow-wrap: anywhere; min-width: 0; }
 .results span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; margin-top: .75rem; }
-.foot .quiet { color: var(--bad); }
+button.danger { color: var(--bad); }
+
+a { color: var(--pen); font-weight: 600; text-underline-offset: .2em; }
+#group-info { margin: 0 0 1rem; }
+#join { margin-bottom: 1rem; }
+.voted { margin: .75rem 0 0; }
+
+/* Group and member lists share one row style. */
+.rows, #roster { list-style: none; margin: 0; padding: 0; }
+.rows li, #roster li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem;
+  padding: .75rem 0; border-top: 1px solid var(--line);
+}
+.rows li:first-child { border-top: 0; }
+.rows.card { padding: .5rem 1.25rem; }
+.rows li > :first-child, #roster li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.rows small, #roster small { display: block; font-weight: 400; }

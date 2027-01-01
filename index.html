@@ -43,25 +43,55 @@
     <button id="auth-switch" class="quiet" type="button">New here? Create an account</button>
   </section>
 
-  <div id="app" hidden>
-    <details id="new-poll" class="card">
-      <summary>Start a poll</summary>
-      <form id="poll-form">
-        <label>Question <input name="question" maxlength="200" required></label>
-        <fieldset>
-          <legend>Options</legend>
-          <div id="option-inputs"></div>
-          <button id="add-option" class="quiet" type="button">Add option</button>
-        </fieldset>
-        <p class="note">Your name won't appear on it, because there isn't one to show.</p>
-        <button type="submit">Post anonymously</button>
+  <div id="home" hidden>
+    <details id="new-group" class="card">
+      <summary>Start a group</summary>
+      <form id="group-form">
+        <label>Group name <input name="name" maxlength="60" autocomplete="off" required></label>
+        <p class="note">Anyone with an account can find and join it. As the founder, you can
+        remove members who stop voting.</p>
+        <button type="submit">Create group</button>
       </form>
     </details>
     <div class="bar">
-      <h2>Polls</h2>
-      <button id="refresh" class="quiet" type="button">Refresh</button>
+      <h2>Groups</h2>
+      <button id="refresh-groups" class="quiet" type="button">Refresh</button>
     </div>
-    <div id="polls"></div>
+    <div id="groups"></div>
+  </div>
+
+  <div id="group" hidden>
+    <a href="#">All groups</a>
+    <div class="bar">
+      <h2 id="group-name"></h2>
+      <button id="refresh-group" class="quiet" type="button">Refresh</button>
+    </div>
+    <p id="group-info" class="note"></p>
+    <button id="join" type="button">Join group</button>
+
+    <div id="inside">
+      <details id="new-poll" class="card">
+        <summary>Start a poll</summary>
+        <form id="poll-form">
+          <label>Question <input name="question" maxlength="200" autocomplete="off" required></label>
+          <fieldset>
+            <legend>Options</legend>
+            <div id="option-inputs"></div>
+            <button id="add-option" class="quiet" type="button">Add option</button>
+          </fieldset>
+          <p class="note">Nobody can see who posted it, including the founder.</p>
+          <button type="submit">Post anonymously</button>
+        </form>
+      </details>
+      <details id="members" class="card">
+        <summary>Members</summary>
+        <p id="members-note" class="note"></p>
+        <ul id="roster"></ul>
+      </details>
+      <div id="polls"></div>
+      <button id="leave" class="quiet danger" type="button">Leave group</button>
+      <button id="delete-group" class="quiet danger" type="button">Delete group</button>
+    </div>
   </div>
 </main>
 
